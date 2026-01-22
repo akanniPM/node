@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="/todo" method="post">
+        <input type="text" name="title">
+        <input type="text" name="description">
+        <button type="submit">add todo</button>
+    </form>
+
+    <h1>Todo List</h1>
+    <ul>
+        <% todoArr.forEach((todo, i) => { %>
+            <li key="<%= i %>">
+                <h2><%= todo.title %></h2>
+                <p><%= todo.description %></p>
+            </li>
+        <% }) %>
+</body>
+</html>
