@@ -23,6 +23,7 @@ const user = [{
     city: 'Chicago' 
 }];
 
+
 const userSchema = new mongoose.Schema({
     username: {type: String, trim: true},
     email: {type: String, required: true, unique: true, trim: true},
@@ -108,9 +109,37 @@ app.post('/signup', async(req, res) => {
         res.redirect('/todo');
     });
     app.get('/todo',  async(req, res) => {
-       const todoArr = await todo.find({completed:false});
+       const todoArr = await todo.find({});
         res.render('todo', {todoArr});
     })
+
+    // POST route to toggle todo completion status
+    app.post('/todo/toggle/:id', async (req, res) => {
+        try {
+            const todoId = req.params.id;
+            const currentTodo = await todo.findById(todoId)
+            console.log(todoId, 'current todo');
+            
+            
+            if (!currentTodo) {
+                return res.json({ success: false, error: 'Todo not found' });
+            }
+            
+            // Toggle the completed value (true becomes false, false becomes true)
+            const result = await todo.findByIdAndUpdate(
+                todoId, 
+                { completed: !currentTodo.completed }, 
+                { new: true }
+            );
+            
+            console.log('Todo updated:', result);
+            res.json({ success: true, completed: result.completed, id: result._id });
+        } catch (error) {
+            console.error("Error updating todo:", error);
+            res.json({ success: false, error: error.message });
+        }
+    })
+
 
 
     const URI= 'mongodb+srv://habibi:Adejumo1234@cluster0.1db58ul.mongodb.net/MyFirstdb?appName=Cluster0'
